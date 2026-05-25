@@ -102,7 +102,12 @@ h1, h2, h3, h4 {
   letter-spacing: -0.02em;
 }
 
-h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); font-weight: 800; }
+h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
 h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
 h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; }
 h4 { font-size: 1.1rem; font-weight: 600; font-family: var(--font-body); letter-spacing: 0; }
@@ -413,7 +418,7 @@ h4 { font-size: 1.1rem; font-weight: 600; font-family: var(--font-body); letter-
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 920px;
+  max-width: 1040px;
   margin: 0 auto;
   text-align: center;
 }

@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Медтрейн Азия — учебный центр ультразвуковой диагностики для врачей Центральной Азии. Эхокардиография, сосудистая УЗД, педиатрия, абдоминальная диагностика." />
+<meta name="theme-color" content="#0a1822" />
+<title>Медтрейн Азия — учебный центр УЗИ-диагностики</title>
+
+<!-- Preconnect / fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Unbounded:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+<!-- Favicon (использует логотип Tilda; при желании заменить на собственную иконку) -->
+<link rel="icon" type="image/webp" href="https://optim.tildacdn.com/tild6566-3666-4666-b830-666337666133/-/format/webp/logo_new.png.webp" />
+
+<style>
+/* =========================================================
+   CSS VARIABLES & RESET
+   ========================================================= */
+:root {
+  /* Палитра на основе фирменного #2eaabe */
+  --bg-base: #0a1822;
+  --bg-elev-1: #13242f;
+  --bg-elev-2: #1a3142;
+  --bg-elev-3: #213e51;
+
+  --accent: #2eaabe;
+  --accent-bright: #5cc8db;
+  --accent-deep: #1f7a8c;
+  --accent-glow: rgba(46, 170, 190, 0.35);
+  --accent-soft: rgba(46, 170, 190, 0.10);
+
+  --text-primary: #f0f6f8;
+  --text-secondary: #aac0c9;
+  --text-muted: #6e8893;
+
+  --border-subtle: rgba(46, 170, 190, 0.18);
+  --border-strong: rgba(46, 170, 190, 0.45);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 40px rgba(46, 170, 190, 0.25);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Unbounded', 'Manrope', sans-serif;
+
+  --container: 1280px;
+  --header-h: 72px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+*::selection { background: var(--accent); color: var(--bg-base); }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-base);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; transition: color 0.2s var(--ease-out); }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, textarea, select { font-family: inherit; }
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+@media (min-width: 1024px) { .container { padding: 0 40px; } }
+
+section { padding: 96px 0; position: relative; }
+@media (min-width: 1024px) { section { padding: 128px 0; } }
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; }
+h4 { font-size: 1.1rem; font-weight: 600; font-family: var(--font-body); letter-spacing: 0; }
+
+.section-eyebrow {
+  display: block;
+  width: fit-content;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 auto 16px;
+  padding: 6px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 100px;
+  background: var(--accent-soft);
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.section-lead {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  color: var(--text-secondary);
+  max-width: 720px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+/* =========================================================
+   BUTTONS (with shimmer)
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 100px;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), background 0.3s var(--ease-out);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg-base);
+  box-shadow: var(--shadow-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  background: var(--accent-bright);
+  box-shadow: 0 12px 32px rgba(46, 170, 190, 0.45);
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.55) 50%, transparent 100%);
+  animation: shimmer 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes shimmer {
+  0% { left: -120%; }
+  35%, 100% { left: 220%; }
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+.btn-outline:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  color: var(--accent-bright);
+  padding: 8px 0;
+  border-radius: 0;
+  border-bottom: 1px solid transparent;
+}
+.btn-ghost:hover { border-bottom-color: var(--accent); }
+
+.btn .arrow { transition: transform 0.3s var(--ease-out); display: inline-block; }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  transition: background 0.3s var(--ease-out), backdrop-filter 0.3s, border-color 0.3s, box-shadow 0.3s;
+  border-bottom: 1px solid transparent;
+}
+.header.scrolled {
+  background: rgba(10, 24, 34, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+.header-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 110;
+}
+.logo img {
+  height: 38px;
+  width: auto;
+  transition: filter 0.3s;
+  filter: drop-shadow(0 0 0 transparent);
+}
+.logo:hover img { filter: drop-shadow(0 0 12px var(--accent-glow)); }
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.logo-text strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.logo-text span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.nav {
+  display: none;
+  align-items: center;
+  gap: 32px;
+}
+@media (min-width: 1024px) { .nav { display: flex; } }
+.nav a {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  position: relative;
+  padding: 6px 0;
+}
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 50%; bottom: -2px;
+  width: 0; height: 2px;
+  background: var(--accent);
+  transform: translateX(-50%);
+  transition: width 0.3s var(--ease-out);
+}
+.nav a:hover { color: var(--text-primary); }
+.nav a:hover::after { width: 100%; }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Language toggle */
+.lang-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border-subtle);
+  border-radius: 100px;
+  padding: 4px;
+  background: var(--bg-elev-1);
+}
+.lang-toggle button {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  border-radius: 100px;
+  transition: all 0.25s var(--ease-out);
+}
+.lang-toggle button.active {
+  background: var(--accent);
+  color: var(--bg-base);
+}
+
+.header .btn { padding: 10px 20px; font-size: 0.88rem; }
+
+/* Mobile menu toggle */
+.menu-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  z-index: 110;
+}
+@media (min-width: 1024px) { .menu-btn { display: none; } }
+.menu-btn span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform 0.3s var(--ease-out), opacity 0.2s;
+}
+.menu-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn.open span:nth-child(2) { opacity: 0; }
+.menu-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile drawer */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-base);
+  z-index: 105;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+.mobile-nav.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.mobile-nav a {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.mobile-nav .btn { margin-top: 16px; }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--header-h) + 60px) 0 80px;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 18% 28%, rgba(46, 170, 190, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 82% 72%, rgba(92, 200, 219, 0.12) 0%, transparent 55%),
+    linear-gradient(180deg, var(--bg-base) 0%, var(--bg-elev-1) 100%);
+}
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(46, 170, 190, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 170, 190, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  animation: gridDrift 30s linear infinite;
+}
+@keyframes gridDrift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(64px, 64px); }
+}
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.55;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1040px;
+  margin: 0 auto;
+  text-align: center;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 100px;
+  background: rgba(10, 24, 34, 0.5);
+  backdrop-filter: blur(8px);
+  font-size: 0.82rem;
+  color: var(--accent-bright);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  margin-bottom: 28px;
+}
+.hero-eyebrow .pulse-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 var(--accent-glow);
+  animation: pulse 2.2s var(--ease-out) infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(46, 170, 190, 0.6); }
+  70% { box-shadow: 0 0 0 14px rgba(46, 170, 190, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(46, 170, 190, 0); }
+}
+
+.hero h1 {
+  margin-bottom: 28px;
+  background: linear-gradient(180deg, #f0f6f8 0%, #aac0c9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero h1 .accent {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  color: var(--text-secondary);
+  max-width: 680px;
+  margin: 0 auto 44px;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 56px;
+  justify-content: center;
+}
+
+.hero-trust {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.hero-trust .trust-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Scroll cue */
+.scroll-cue {
+  position: absolute;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.scroll-cue .line {
+  width: 1px; height: 36px;
+  background: linear-gradient(180deg, var(--accent) 0%, transparent 100%);
+  animation: scrollLine 2s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes scrollLine {
+  0%, 100% { transform: scaleY(0.3); opacity: 0.5; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* =========================================================
+   STATS STRIP
+   ========================================================= */
+.stats {
+  padding: 60px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-elev-1);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+@media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 48px; } }
+
+.stat {
+  text-align: center;
+  position: relative;
+}
+.stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-bright) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+@media (min-width: 768px) { .about-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.feature-card {
+  padding: 36px 28px;
+  background: var(--bg-elev-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  transition: transform 0.4s var(--ease-out), border-color 0.4s, box-shadow 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+.feature-card:hover::before { opacity: 1; }
+
+.feature-icon {
+  width: 52px; height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-bright);
+  margin-bottom: 24px;
+}
+.feature-icon svg { width: 26px; height: 26px; }
+
+.feature-card h3 { margin-bottom: 12px; color: var(--text-primary); }
+.feature-card p { color: var(--text-secondary); font-size: 0.96rem; }
+
+/* =========================================================
+   COURSES
+   ========================================================= */
+.courses-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 768px) { .courses-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .courses-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1440px) { .courses-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.course-card {
+  position: relative;
+  background: var(--bg-elev-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  transition: transform 0.4s var(--ease-out), border-color 0.4s, box-shadow 0.4s, background 0.4s;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+.course-card::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -30%;
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+  transition: transform 0.6s var(--ease-out);
+  pointer-events: none;
+}
+.course-card.status-ready { border-color: var(--border-strong); }
+.course-card.status-ready::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  padding: 1px;
+  background: linear-gradient(135deg, var(--accent) 0%, transparent 50%, var(--accent) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.course-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  background: var(--bg-elev-2);
+}
+.course-card:hover::before { transform: scale(1.4); }
+.course-card > * { position: relative; z-index: 1; }
+
+.course-status {
+  position: absolute;
+  top: 24px; right: 24px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  z-index: 2;
+}
+.course-status.ready {
+  background: rgba(143, 214, 160, 0.15);
+  color: #8fd6a0;
+  border: 1px solid rgba(143, 214, 160, 0.4);
+}
+.course-status.dev {
+  background: rgba(230, 181, 102, 0.12);
+  color: #e6b566;
+  border: 1px solid rgba(230, 181, 102, 0.3);
+}
+
+.course-icon {
+  width: 56px; height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-bright);
+}
+.course-icon svg { width: 28px; height: 28px; }
+
+.course-card h3 { color: var(--text-primary); margin: 4px 0 0; }
+.course-card p { color: var(--text-secondary); font-size: 0.93rem; flex: 1; line-height: 1.55; }
+
+.course-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-bright);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.course-card.status-dev .course-action { color: var(--text-muted); }
+
+.course-cta-block {
+  margin-top: 56px;
+  padding: 48px;
+  background: linear-gradient(135deg, var(--bg-elev-1) 0%, var(--bg-elev-2) 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+  text-align: left;
+}
+@media (min-width: 768px) {
+  .course-cta-block {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+.course-cta-block h3 { max-width: 560px; }
+.course-cta-block p { color: var(--text-secondary); }
+
+/* =========================================================
+   INSTRUCTORS
+   ========================================================= */
+.instructors-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 14px;
+}
+@media (min-width: 640px) { .instructors-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+@media (min-width: 1024px) { .instructors-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+@media (min-width: 1280px) { .instructors-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+
+.instructor-card {
+  position: relative;
+  background: var(--bg-elev-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  transition: transform 0.35s var(--ease-out), border-color 0.35s, background 0.35s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 130px;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+}
+/* Top-left accent line that grows on hover */
+.instructor-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 24px; height: 2px;
+  background: var(--accent);
+  transition: width 0.4s var(--ease-out), opacity 0.3s;
+  opacity: 0.5;
+}
+.instructor-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  background: var(--bg-elev-2);
+}
+.instructor-card:hover::before {
+  width: 100%;
+  opacity: 1;
+}
+
+.instructor-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+}
+.instructor-info h4 {
+  color: var(--text-primary);
+  font-size: 0.98rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.instructor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--accent-bright);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: gap 0.3s var(--ease-out);
+}
+.instructor-card:hover .instructor-link { gap: 10px; }
+
+.instructors-cta {
+  margin-top: 48px;
+  display: flex;
+  justify-content: center;
+}
+
+/* =========================================================
+   USEFUL — CALCULATOR HUB
+   ========================================================= */
+.useful {
+  background: linear-gradient(180deg, var(--bg-base) 0%, var(--bg-elev-1) 100%);
+  position: relative;
+}
+.useful::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 80%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.5;
+}
+
+.useful-disclaimer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: rgba(230, 181, 102, 0.08);
+  border: 1px solid rgba(230, 181, 102, 0.25);
+  border-radius: 100px;
+  color: #e6b566;
+  font-size: 0.82rem;
+  width: fit-content;
+  margin: 0 auto 32px;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 768px) { .calc-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+@media (min-width: 1024px) { .calc-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.calc-card {
+  position: relative;
+  background: var(--bg-elev-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.4s var(--ease-out), border-color 0.4s, box-shadow 0.4s, background 0.4s;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+.calc-card::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -30%;
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+  transition: transform 0.6s var(--ease-out);
+  pointer-events: none;
+}
+.calc-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  background: var(--bg-elev-2);
+}
+.calc-card:hover::before { transform: scale(1.4); }
+.calc-card > * { position: relative; z-index: 1; }
+
+.calc-card.ready { border-color: var(--border-strong); }
+.calc-card.ready::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  padding: 1px;
+  background: linear-gradient(135deg, var(--accent) 0%, transparent 50%, var(--accent) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.calc-icon {
+  width: 56px; height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-bright);
+  font-size: 1.6rem;
+}
+
+.calc-status {
+  position: absolute;
+  top: 24px; right: 24px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  z-index: 2;
+}
+.calc-status.ready {
+  background: rgba(143, 214, 160, 0.15);
+  color: #8fd6a0;
+  border: 1px solid rgba(143, 214, 160, 0.4);
+}
+.calc-status.dev {
+  background: rgba(230, 181, 102, 0.12);
+  color: #e6b566;
+  border: 1px solid rgba(230, 181, 102, 0.3);
+}
+
+.calc-card h3 { color: var(--text-primary); }
+.calc-card p { color: var(--text-secondary); font-size: 0.92rem; flex: 1; line-height: 1.55; }
+.calc-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-bright);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.calc-card.dev .calc-action { color: var(--text-muted); }
+
+/* =========================================================
+   CONTACTS
+   ========================================================= */
+.contact-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+/* Contact info — 2-column grid on desktop, 1-column on mobile */
+.contact-info {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+@media (min-width: 768px) {
+  .contact-info {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 48px;
+  }
+}
+.contact-block {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.contact-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.contact-icon svg { width: 20px; height: 20px; }
+.contact-block .label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.contact-block .value { color: var(--text-primary); font-size: 1.02rem; }
+.contact-block .value a:hover { color: var(--accent-bright); }
+
+.phones-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.phone-line {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.phone-line a {
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+.phone-country {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.social-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+.social-row a {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--bg-elev-1);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all 0.25s var(--ease-out);
+  cursor: pointer;
+  text-decoration: none;
+}
+.social-row a:hover {
+  color: var(--accent-bright);
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+  background: var(--accent-soft);
+}
+.social-row svg { width: 20px; height: 20px; pointer-events: none; }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer {
+  background: var(--bg-elev-1);
+  border-top: 1px solid var(--border-subtle);
+  padding: 64px 0 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+@media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1.2fr; } }
+
+.footer-brand h4 {
+  font-family: var(--font-display);
+  margin: 16px 0 12px;
+  color: var(--text-primary);
+}
+.footer-brand p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  max-width: 360px;
+}
+.footer h5 {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+.footer ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer ul a {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  transition: color 0.2s, padding 0.2s;
+}
+.footer ul a:hover { color: var(--accent-bright); padding-left: 4px; }
+
+.footer-legal {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.footer-bottom {
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+@media (min-width: 768px) { .footer-bottom { flex-direction: row; } }
+.footer-bottom .links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+.footer-bottom .links a:hover { color: var(--accent-bright); }
+
+/* =========================================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+.reveal-delay-5 { transition-delay: 0.40s; }
+
+/* Hero on-load entrance */
+.hero-content > * {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroIn 0.9s var(--ease-out) forwards;
+}
+.hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+.hero-content > *:nth-child(2) { animation-delay: 0.25s; }
+.hero-content > *:nth-child(3) { animation-delay: 0.4s; }
+.hero-content > *:nth-child(4) { animation-delay: 0.55s; }
+.hero-content > *:nth-child(5) { animation-delay: 0.7s; }
+@keyframes heroIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* Focus visible (accessibility) */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Selection lock for body when mobile menu open */
+body.no-scroll { overflow: hidden; }
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="Медтрейн Азия">
+      <img src="https://optim.tildacdn.com/tild6566-3666-4666-b830-666337666133/-/format/webp/logo_new.png.webp" alt="Медтрейн" />
+      <div class="logo-text">
+        <strong data-i18n="brand.name">Медтрейн</strong>
+        <span data-i18n="brand.region">Азия</span>
+      </div>
+    </a>
+
+    <nav class="nav" aria-label="Главная навигация">
+      <a href="#about" data-i18n="nav.about">О центре</a>
+      <a href="#courses" data-i18n="nav.courses">Программы</a>
+      <a href="#instructors" data-i18n="nav.instructors">Преподаватели</a>
+      <a href="#useful" data-i18n="nav.useful">Полезное</a>
+      <a href="#contacts" data-i18n="nav.contacts">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-toggle" role="group" aria-label="Язык">
+        <button data-lang="ru" class="active">RU</button>
+        <button data-lang="kz">ҚАЗ</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация">
+  <a href="#about" data-i18n="nav.about">О центре</a>
+  <a href="#courses" data-i18n="nav.courses">Программы</a>
+  <a href="#instructors" data-i18n="nav.instructors">Преподаватели</a>
+  <a href="#useful" data-i18n="nav.useful">Полезное</a>
+  <a href="#contacts" data-i18n="nav.contacts">Контакты</a>
+</nav>
+
+<main id="top">
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <canvas id="hero-canvas"></canvas>
+  <div class="container hero-content">
+    <span class="hero-eyebrow">
+      <span class="pulse-dot"></span>
+      <span data-i18n="hero.eyebrow">Учебный центр в Казахстане · Часть группы Медтрейн</span>
+    </span>
+    <h1>
+      <span data-i18n="hero.title.line1">Профессиональное обучение врачей</span>
+      <span class="accent" data-i18n="hero.title.line2">ультразвуковой диагностики</span>
+    </h1>
+    <p class="hero-subtitle" data-i18n="hero.subtitle">
+      Первичная переподготовка, эхокардиография, ультразвуковая ангиология, общие ультразвуковые исследования, педиатрическая ультразвуковая диагностика, скелетно-мышечный ультразвук — современные образовательные программы от практикующих специалистов и авторов клинических исследований.
+    </p>
+    <div class="hero-cta">
+      <a href="#courses" class="btn btn-primary">
+        <span data-i18n="hero.cta.primary">Выбрать программу</span>
+        <span class="arrow">→</span>
+      </a>
+      <a href="#useful" class="btn btn-outline">
+        <span data-i18n="hero.cta.secondary">Открыть калькуляторы</span>
+      </a>
+    </div>
+    <div class="hero-trust">
+      <span data-i18n="hero.trust.1">Очно</span>
+      <span class="trust-dot"></span>
+      <span data-i18n="hero.trust.2">Дистанционно</span>
+      <span class="trust-dot"></span>
+      <span data-i18n="hero.trust.3">Гибридные форматы</span>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span data-i18n="hero.scroll">Прокрутить</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     STATS
+     ========================================================= -->
+<section class="stats" id="stats" style="padding-top:60px;padding-bottom:60px;">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <div class="stat-value" data-count="8" data-suffix="">0</div>
+        <div class="stat-label" data-i18n="stats.years">лет преподавания</div>
+      </div>
+      <div class="stat reveal reveal-delay-1">
+        <div class="stat-value" data-count="42560" data-suffix="">0</div>
+        <div class="stat-label" data-i18n="stats.specialists">квалифицированных специалистов</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     ABOUT
+     ========================================================= -->
+<section id="about">
+  <div class="container">
+    <span class="section-eyebrow reveal" data-i18n="about.eyebrow">О центре</span>
+    <h2 class="section-title reveal reveal-delay-1" data-i18n="about.title">Образование, основанное на клинической практике</h2>
+    <p class="section-lead reveal reveal-delay-2" data-i18n="about.lead">
+      Медтрейн Азия — региональное подразделение учебного центра Медтрейн, ориентированное на врачей Казахстана и стран Центральной Азии. Мы готовим специалистов по ультразвуковой диагностике в соответствии с международными рекомендациями ASE, EACVI, ESC и локальными нормативными требованиями.
+    </p>
+
+    <div class="about-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3 data-i18n="about.f1.title">Практико-ориентированное обучение</h3>
+        <p data-i18n="about.f1.text">Разборы реальных клинических случаев, hands-on на аппаратах экспертного класса, авторские методики измерений с учётом современных нормативов.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11l-3-3-3 3M19 8v8"/></svg>
+        </div>
+        <h3 data-i18n="about.f2.title">Преподаватели-практики</h3>
+        <p data-i18n="about.f2.text">Действующие врачи УЗД и эхокардиографии, авторы научных публикаций, эксперты по клинической радиологии и кардиоваскулярной диагностике.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3 data-i18n="about.f3.title">Современные форматы</h3>
+        <p data-i18n="about.f3.text">Очные курсы, онлайн-программы на платформе edu.medtrain, регулярные вебинары и прямые эфиры с разбором клинических случаев в реальном времени.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     COURSES
+     ========================================================= -->
+<section id="courses">
+  <div class="container">
+    <span class="section-eyebrow reveal" data-i18n="courses.eyebrow">Программы</span>
+    <h2 class="section-title reveal reveal-delay-1" data-i18n="courses.title">Курсы и образовательные программы</h2>
+    <p class="section-lead reveal reveal-delay-2" data-i18n="courses.lead">
+      Выберите направление и формат, подходящие для вашего уровня подготовки и клинических задач.
+    </p>
+
+    <div class="courses-grid" id="coursesGrid">
+      <!-- 1. Первичная переподготовка -->
+      <a href="https://medtrain.asia/ultrazvukovaya-i-funktsionalnaya-diagnostiki/peredpodgatovka/ultrazvukovaya-diagnostika/" target="_blank" rel="noopener" class="course-card status-ready reveal">
+        <span class="course-status ready" data-i18n="courses.status.ready">Доступно</span>
+        <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
+        <h3 data-i18n="courses.c1.title">Первичная переподготовка</h3>
+        <p data-i18n="courses.c1.desc">Программы первичной переподготовки по ультразвуковой диагностике. Полный цикл обучения для получения новой специальности.</p>
+        <span class="course-action">
+          <span data-i18n="courses.action.go">Перейти на курс</span>
+          <span>→</span>
+        </span>
+      </a>
+
+      <!-- 2. Эхокардиография -->
+      <a href="https://medtrain.asia/ultrazvukovaya-i-funktsionalnaya-diagnostiki/distansoniy-kurs/ekhokardiografiya/" target="_blank" rel="noopener" class="course-card status-ready reveal reveal-delay-1">
+        <span class="course-status ready" data-i18n="courses.status.ready">Доступно</span>
+        <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <h3 data-i18n="courses.c2.title">Эхокардиография</h3>
+        <p data-i18n="courses.c2.desc">Дистанционный курс по эхокардиографии: стандартные протоколы, измерения, дифференциальная диагностика, разбор клинических случаев.</p>
+        <span class="course-action">
+          <span data-i18n="courses.action.go">Перейти на курс</span>
+          <span>→</span>
+        </span>
+      </a>
+
+      <!-- 3. Сосудистая УЗД -->
+      <a href="https://medtrain.asia/ultrazvukovaya-i-funktsionalnaya-diagnostiki/distansoniy-kurs/angiologiya/" target="_blank" rel="noopener" class="course-card status-ready reveal reveal-delay-2">
+        <span class="course-status ready" data-i18n="courses.status.ready">Доступно</span>
+        <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c5 0 3 4 9 4s4-4 9-4"/><path d="M3 17c5 0 3-4 9-4s4 4 9 4"/></svg></div>
+        <h3 data-i18n="courses.c3.title">Сосудистая УЗД</h3>
+        <p data-i18n="courses.c3.desc">Ультразвуковая ангиология: дуплексное сканирование артерий и вен, диагностика сосудистой патологии, оценка гемодинамики.</p>
+        <span class="course-action">
+          <span data-i18n="courses.action.go">Перейти на курс</span>
+          <span>→</span>
+        </span>
+      </a>
+
+      <!-- 4. Акушерство и гинекология -->
+      <a href="https://medtrain.asia/ultrazvukovaya-i-funktsionalnaya-diagnostiki/distansoniy-kurs/akusherstvo-ginekologiya/" target="_blank" rel="noopener" class="course-card status-ready reveal reveal-delay-3">
+        <span class="course-status ready" data-i18n="courses.status.ready">Доступно</span>
+        <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M12 15v7M9 19h6"/></svg></div>
+        <h3 data-i18n="courses.c4.title">Акушерство и гинекология</h3>
+        <p data-i18n="courses.c4.desc">УЗИ в акушерстве и гинекологии: скрининги беременности, оценка плода, гинекологическая патология, диагностические алгоритмы.</p>
+        <span class="course-action">
+          <span data-i18n="courses.action.go">Перейти на курс</span>
+          <span>→</span>
+        </span>
+      </a>
+
+      <!-- 5. Общая УЗД -->
+      <div class="course-card status-dev reveal">
+        <span class="course-status dev" data-i18n="courses.status.dev">В разработке</span>
+        <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h3 data-i18n="courses.c5.title">Общая УЗД</h3>
+        <p data-i18n="courses.c5.desc">Абдоминальная диагностика: печень, желчевыводящая система, поджелудочная железа, селезёнка, почки, малый таз.</p>
+        <span class="course-action" data-i18n="courses.action.soon">Скоро</span>
+      </div>
+
+      <!-- 6. СКМ УЗД -->
+      <div class="course-card status-dev reveal reveal-delay-1">
+        <span class="course-status dev" data-i18n="courses.status.dev">В разработке</span>
+        <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M6.5 6.5l4 4M13.5 13.5l4 4"/></svg></div>
+        <h3 data-i18n="courses.c6.title">СКМ УЗД</h3>
+        <p data-i18n="courses.c6.desc">Скелетно-мышечный ультразвук: суставы, сухожилия, мышцы. Современные протоколы исследования опорно-двигательного аппарата.</p>
+        <span class="course-action" data-i18n="courses.action.soon">Скоро</span>
+      </div>
+
+      <!-- 7. Педиатрия -->
+      <div class="course-card status-dev reveal reveal-delay-2">
+        <span class="course-status dev" data-i18n="courses.status.dev">В разработке</span>
+        <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3.5"/><path d="M8 13.5C8 11.5 9.8 10 12 10s4 1.5 4 3.5V21H8z"/></svg></div>
+        <h3 data-i18n="courses.c7.title">Педиатрия</h3>
+        <p data-i18n="courses.c7.desc">Педиатрическая ультразвуковая диагностика: специфика обследования детей разного возраста, включая недоношенных новорождённых.</p>
+        <span class="course-action" data-i18n="courses.action.soon">Скоро</span>
+      </div>
+
+      <!-- 8. Эластография -->
+      <div class="course-card status-dev reveal reveal-delay-3">
+        <span class="course-status dev" data-i18n="courses.status.dev">В разработке</span>
+        <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="14" width="3" height="4" rx="0.5"/><rect x="12" y="9" width="3" height="9" rx="0.5"/><rect x="17" y="5" width="3" height="13" rx="0.5"/></svg></div>
+        <h3 data-i18n="courses.c8.title">Эластография</h3>
+        <p data-i18n="courses.c8.desc">Современные методики ультразвуковой эластографии: оценка жёсткости тканей в гепатологии, эндокринологии, маммологии.</p>
+        <span class="course-action" data-i18n="courses.action.soon">Скоро</span>
+      </div>
+    </div>
+
+    <div class="course-cta-block reveal">
+      <div>
+        <h3 data-i18n="courses.corp.title">Корпоративное обучение под задачи клиники</h3>
+        <p data-i18n="courses.corp.text">Разработаем индивидуальную программу для команды вашего медицинского центра с выездом или онлайн.</p>
+      </div>
+      <a href="#contacts" class="btn btn-primary">
+        <span data-i18n="courses.corp.cta">Обсудить программу</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     INSTRUCTORS
+     ========================================================= -->
+<section id="instructors">
+  <div class="container">
+    <span class="section-eyebrow reveal" data-i18n="instructors.eyebrow">Команда</span>
+    <h2 class="section-title reveal reveal-delay-1" data-i18n="instructors.title">Преподаватели</h2>
+    <p class="section-lead reveal reveal-delay-2" data-i18n="instructors.lead">
+      Действующие специалисты с многолетним клиническим опытом, авторы публикаций и научных исследований.
+    </p>
+
+    <div class="instructors-grid">
+      <a href="https://medtrain.asia/teachers/blagodir-boris-vladislavovich/" target="_blank" rel="noopener" class="instructor-card reveal">
+        <div class="instructor-info">
+          <h4>Благодир Борис Владиславович</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+
+      <a href="https://medtrain.asia/teachers/knyazev-konstantin-andreevich/" target="_blank" rel="noopener" class="instructor-card reveal reveal-delay-1">
+        <div class="instructor-info">
+          <h4>Князев Константин Андреевич</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+
+      <a href="https://medtrain.asia/teachers/aganin-mark-anatolevich/" target="_blank" rel="noopener" class="instructor-card reveal reveal-delay-2">
+        <div class="instructor-info">
+          <h4>Аганин Марк Анатольевич</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+
+      <a href="https://medtrain.asia/teachers/ageeva-marina-igorevna/" target="_blank" rel="noopener" class="instructor-card reveal reveal-delay-3">
+        <div class="instructor-info">
+          <h4>Агеева Марина Игоревна</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+
+      <a href="https://medtrain.asia/teachers/glazyrina-yuliya-igorevna/" target="_blank" rel="noopener" class="instructor-card reveal">
+        <div class="instructor-info">
+          <h4>Глазырина Юлия Игоревна</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+
+      <a href="https://medtrain.asia/teachers/zagorodnyaya-natalya-vitalevna/" target="_blank" rel="noopener" class="instructor-card reveal reveal-delay-1">
+        <div class="instructor-info">
+          <h4>Загородняя Наталья Витальевна</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+
+      <a href="https://medtrain.asia/teachers/korelina-anna-sergeevna/" target="_blank" rel="noopener" class="instructor-card reveal reveal-delay-2">
+        <div class="instructor-info">
+          <h4>Корелина Анна Сергеевна</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+
+      <a href="https://medtrain.asia/teachers/litvinova-marina-vladimirovna/" target="_blank" rel="noopener" class="instructor-card reveal reveal-delay-3">
+        <div class="instructor-info">
+          <h4>Литвинова Марина Владимировна</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+
+      <a href="https://medtrain.asia/teachers/miroshnichenko-viktor-aleksandrovich/" target="_blank" rel="noopener" class="instructor-card reveal">
+        <div class="instructor-info">
+          <h4>Мирошниченко Виктор Александрович</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+
+      <a href="https://medtrain.asia/teachers/mishina-kristina-sergeevna/" target="_blank" rel="noopener" class="instructor-card reveal reveal-delay-1">
+        <div class="instructor-info">
+          <h4>Мишина Кристина Сергеевна</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+
+      <a href="https://medtrain.asia/teachers/morozov-artem-anatolevich/" target="_blank" rel="noopener" class="instructor-card reveal reveal-delay-2">
+        <div class="instructor-info">
+          <h4>Морозов Артем Анатольевич</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+
+      <a href="https://medtrain.asia/teachers/paremskaya-elena-sergeevna/" target="_blank" rel="noopener" class="instructor-card reveal reveal-delay-3">
+        <div class="instructor-info">
+          <h4>Паремская Елена Сергеевна</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+
+      <a href="https://medtrain.asia/teachers/safoev-sherzod-rustamovich/" target="_blank" rel="noopener" class="instructor-card reveal">
+        <div class="instructor-info">
+          <h4>Сафоев Шерзод Рустамович</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+
+      <a href="https://medtrain.asia/teachers/skardova-nataliya-vladimirovna/" target="_blank" rel="noopener" class="instructor-card reveal reveal-delay-1">
+        <div class="instructor-info">
+          <h4>Скардова Наталия Владимировна</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+
+      <a href="https://medtrain.asia/teachers/temnova-valeriya-aleksandrovna/" target="_blank" rel="noopener" class="instructor-card reveal reveal-delay-2">
+        <div class="instructor-info">
+          <h4>Темнова Валерия Александровна</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+
+      <a href="https://medtrain.asia/teachers/tikhonenko-irina-vladimirovna/" target="_blank" rel="noopener" class="instructor-card reveal reveal-delay-3">
+        <div class="instructor-info">
+          <h4>Тихоненко Ирина Владимировна</h4>
+          <span class="instructor-link"><span data-i18n="instructors.link">Подробнее</span> →</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="instructors-cta reveal">
+      <a href="https://medtrain.asia/teachers/" target="_blank" rel="noopener" class="btn btn-outline">
+        <span data-i18n="instructors.all">Все преподаватели на medtrain.asia</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     USEFUL — CALCULATOR HUB
+     ========================================================= -->
+<section class="useful" id="useful">
+  <div class="container">
+    <span class="section-eyebrow reveal" data-i18n="useful.eyebrow">Полезное</span>
+    <h2 class="section-title reveal reveal-delay-1" data-i18n="useful.title">Калькуляторы для практикующих врачей</h2>
+    <p class="section-lead reveal reveal-delay-2" data-i18n="useful.lead">
+      Бесплатные инструменты для повседневной диагностики — расчёты по актуальным рекомендациям ASE, EACVI, ACR и педиатрическим референсным значениям.
+    </p>
+
+    <div class="useful-disclaimer reveal" data-i18n="useful.disclaimer">
+      ⚠ Инструменты предназначены для квалифицированных специалистов и не заменяют клиническое суждение
+    </div>
+
+    <div class="calc-grid">
+      <a href="https://medtrain.ru/calc/" target="_blank" rel="noopener" class="calc-card ready reveal">
+        <span class="calc-status ready" data-i18n="useful.status.ready">Доступен</span>
+        <div class="calc-icon">🫀</div>
+        <h3 data-i18n="useful.c1.title">Педиатрический Z-score</h3>
+        <p data-i18n="useful.c1.desc">Эхокардиографический калькулятор Z-score для детей и недоношенных: автоопределение режима, Pettersen, Lopez, PHN, Koestenberger 2011 (TAPSE).</p>
+        <span class="calc-action">
+          <span data-i18n="useful.action.open">Открыть</span>
+          <span>→</span>
+        </span>
+      </a>
+
+      <a href="tools/adult-echo/" class="calc-card dev reveal reveal-delay-1">
+        <span class="calc-status dev" data-i18n="useful.status.dev">В разработке</span>
+        <div class="calc-icon">❤️</div>
+        <h3 data-i18n="useful.c2.title">Эхокардиография взрослых</h3>
+        <p data-i18n="useful.c2.desc">LVM (Devereux), LVMI, RWT, индексация по BSA Du Bois, определение типа ремоделирования ЛЖ.</p>
+        <span class="calc-action">
+          <span data-i18n="useful.action.soon">Скоро</span>
+        </span>
+      </a>
+
+      <a href="tools/vascular/" class="calc-card dev reveal reveal-delay-2">
+        <span class="calc-status dev" data-i18n="useful.status.dev">В разработке</span>
+        <div class="calc-icon">🩸</div>
+        <h3 data-i18n="useful.c3.title">Сосудистые калькуляторы</h3>
+        <p data-i18n="useful.c3.desc">IMT, артериальная масса общей сонной артерии, сосудистый возраст и предикторы ремоделирования ЛЖ.</p>
+        <span class="calc-action">
+          <span data-i18n="useful.action.soon">Скоро</span>
+        </span>
+      </a>
+
+      <a href="tools/ti-rads/" class="calc-card dev reveal">
+        <span class="calc-status dev" data-i18n="useful.status.dev">В разработке</span>
+        <div class="calc-icon">🦋</div>
+        <h3 data-i18n="useful.c4.title">TI-RADS (ACR)</h3>
+        <p data-i18n="useful.c4.desc">Калькулятор стратификации риска узловых образований щитовидной железы по системе TI-RADS ACR.</p>
+        <span class="calc-action">
+          <span data-i18n="useful.action.soon">Скоро</span>
+        </span>
+      </a>
+
+      <a href="tools/bi-rads/" class="calc-card dev reveal reveal-delay-1">
+        <span class="calc-status dev" data-i18n="useful.status.dev">В разработке</span>
+        <div class="calc-icon">🎯</div>
+        <h3 data-i18n="useful.c5.title">BI-RADS</h3>
+        <p data-i18n="useful.c5.desc">Калькулятор стратификации образований молочной железы по системе BI-RADS с тактикой ведения.</p>
+        <span class="calc-action">
+          <span data-i18n="useful.action.soon">Скоро</span>
+        </span>
+      </a>
+
+      <a href="#contacts" class="calc-card dev reveal reveal-delay-2">
+        <span class="calc-status dev" data-i18n="useful.status.suggest">Предложите</span>
+        <div class="calc-icon">+</div>
+        <h3 data-i18n="useful.c6.title">Какой инструмент нужен вам?</h3>
+        <p data-i18n="useful.c6.desc">Напишите, какой расчёт встречается у вас в практике чаще всего — рассмотрим его для следующего релиза.</p>
+        <span class="calc-action">
+          <span data-i18n="useful.action.suggest">Предложить идею</span>
+          <span>→</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CONTACTS
+     ========================================================= -->
+<section id="contacts">
+  <div class="container">
+    <div class="contact-wrap">
+
+      <div class="contact-info">
+        <div class="contact-block reveal">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="label" data-i18n="contacts.info.addr">Адрес</div>
+            <div class="value" data-i18n="contacts.info.addr.val">г. Алматы, Алмалинский р-н,<br/>ул. Кабанбайбатыра, д. 252, н.п. 303</div>
+          </div>
+        </div>
+
+        <div class="contact-block reveal reveal-delay-1">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="label" data-i18n="contacts.info.phones">Телефоны</div>
+            <div class="value phones-list">
+              <div class="phone-line">
+                <a href="tel:+77172696196">+7 (717) 269-61-96</a>
+                <span class="phone-country" data-i18n="contacts.info.country.kz">Казахстан</span>
+              </div>
+              <div class="phone-line">
+                <a href="tel:+995706070490">+995 (706) 07-04-90</a>
+                <span class="phone-country" data-i18n="contacts.info.country.ge">Грузия</span>
+              </div>
+              <div class="phone-line">
+                <a href="tel:+996312962667">+996 (312) 96-26-67</a>
+                <span class="phone-country" data-i18n="contacts.info.country.kg">Кыргызстан</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-block reveal reveal-delay-2">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+          </div>
+          <div>
+            <div class="label" data-i18n="contacts.info.email">Email</div>
+            <div class="value"><a href="mailto:uc@medtrain.asia">uc@medtrain.asia</a></div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-3">
+          <div class="label" style="font-size:0.78rem;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;font-weight:600;" data-i18n="contacts.info.social">Мы в мессенджерах</div>
+          <div class="social-row">
+            <a href="https://t.me/medtrain" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5L2.5 11.5c-1 .4-1 1.5 0 1.8l4.5 1.4 1.7 5.5c.2.7 1 1 1.5.5l2.5-2.2 4.9 3.6c.9.6 2.1.1 2.3-1l3.4-15.4c.2-1.1-.9-2-1.8-1.6zm-3.4 4.3L9.9 16.1l-.3 3.4-1.4-4.5 9.9-6.2z"/></svg>
+            </a>
+            <a href="https://wa.me/73432047801" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp +7 343 204-78-01">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.6-1.4-.8-1.9c-.2-.5-.4-.4-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo" style="margin-bottom:8px;">
+          <img src="https://optim.tildacdn.com/tild6566-3666-4666-b830-666337666133/-/format/webp/logo_new.png.webp" alt="Медтрейн" />
+        </a>
+        <h4 data-i18n="footer.tagline">Учебный центр УЗИ-диагностики</h4>
+        <p data-i18n="footer.about">Профессиональное образование для врачей Казахстана и стран Центральной Азии. Часть международной группы Медтрейн.</p>
+      </div>
+
+      <div>
+        <h5 data-i18n="footer.nav">Навигация</h5>
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">О центре</a></li>
+          <li><a href="#courses" data-i18n="nav.courses">Программы</a></li>
+          <li><a href="#instructors" data-i18n="nav.instructors">Преподаватели</a></li>
+          <li><a href="#contacts" data-i18n="nav.contacts">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 data-i18n="nav.useful">Полезное</h5>
+        <ul>
+          <li><a href="https://medtrain.ru/calc/" target="_blank" rel="noopener" data-i18n="useful.c1.title">Педиатрический Z-score</a></li>
+          <li><a href="tools/adult-echo/" data-i18n="useful.c2.title">Эхокардиография взрослых</a></li>
+          <li><a href="tools/vascular/" data-i18n="useful.c3.title">Сосудистые калькуляторы</a></li>
+          <li><a href="tools/ti-rads/" data-i18n="useful.c4.title">TI-RADS</a></li>
+          <li><a href="tools/bi-rads/" data-i18n="useful.c5.title">BI-RADS</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 data-i18n="footer.legal">Реквизиты</h5>
+        <div class="footer-legal" data-i18n="footer.legal.text">
+          ТОО «МЕДТРЕЙН»<br/>
+          БИН: 220440047352<br/>
+          050008, Казахстан,<br/>
+          г. Алматы, Алмалинский р-н,<br/>
+          ул. Кабанбай батыра, д. 252, н.п. 303<br/><br/>
+          Email: <a href="mailto:uc@medtrain.kz">uc@medtrain.kz</a><br/>
+          Директор: Благодир Б. В.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div data-i18n="footer.copy">© 2026 Медтрейн Азия. Все права защищены.</div>
+      <div class="links">
+        <a href="https://medtrain.info" target="_blank" rel="noopener">medtrain.info</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+<script>
+/* ---------- TRANSLATIONS ---------- */
+/* ВНИМАНИЕ: казахские переводы — драфт, требуется вычитка носителем языка. */
+const translations = {
+  ru: {
+    'brand.name': 'Медтрейн',
+    'brand.region': 'Азия',
+    'nav.about': 'О центре',
+    'nav.courses': 'Программы',
+    'nav.instructors': 'Преподаватели',
+    'nav.useful': 'Полезное',
+    'nav.contacts': 'Контакты',
+    'hero.eyebrow': 'Учебный центр в Казахстане · Часть группы Медтрейн',
+    'hero.title.line1': 'Профессиональное обучение врачей',
+    'hero.title.line2': 'ультразвуковой диагностики',
+    'hero.title.line3': '',
+    'hero.subtitle': 'Первичная переподготовка, эхокардиография, ультразвуковая ангиология, общие ультразвуковые исследования, педиатрическая ультразвуковая диагностика, скелетно-мышечный ультразвук — современные образовательные программы от практикующих специалистов и авторов клинических исследований.',
+    'hero.cta.primary': 'Выбрать программу',
+    'hero.cta.secondary': 'Открыть калькуляторы',
+    'hero.trust.1': 'Очно',
+    'hero.trust.2': 'Дистанционно',
+    'hero.trust.3': 'Гибридные форматы',
+    'hero.scroll': 'Прокрутить',
+
+    'stats.years': 'лет преподавания',
+    'stats.specialists': 'квалифицированных специалистов',
+
+    'about.eyebrow': 'О центре',
+    'about.title': 'Образование, основанное на клинической практике',
+    'about.lead': 'Медтрейн Азия — региональное подразделение учебного центра Медтрейн, ориентированное на врачей Казахстана и стран Центральной Азии. Мы готовим специалистов по ультразвуковой диагностике в соответствии с международными рекомендациями ASE, EACVI, ESC и локальными нормативными требованиями.',
+    'about.f1.title': 'Практико-ориентированное обучение',
+    'about.f1.text': 'Разборы реальных клинических случаев, hands-on на аппаратах экспертного класса, авторские методики измерений с учётом современных нормативов.',
+    'about.f2.title': 'Преподаватели-практики',
+    'about.f2.text': 'Действующие врачи УЗД и эхокардиографии, авторы научных публикаций, эксперты по клинической радиологии и кардиоваскулярной диагностике.',
+    'about.f3.title': 'Современные форматы',
+    'about.f3.text': 'Очные курсы, онлайн-программы на платформе edu.medtrain, регулярные вебинары и прямые эфиры с разбором клинических случаев в реальном времени.',
+
+    'courses.eyebrow': 'Программы',
+    'courses.title': 'Курсы и образовательные программы',
+    'courses.lead': 'Восемь направлений ультразвуковой диагностики — выберите подходящее для вашей клинической практики.',
+    'courses.status.ready': 'Доступно',
+    'courses.status.dev': 'В разработке',
+    'courses.action.go': 'Перейти на курс',
+    'courses.action.soon': 'Скоро',
+    'courses.c1.title': 'Первичная переподготовка',
+    'courses.c1.desc': 'Программы первичной переподготовки по ультразвуковой диагностике. Полный цикл обучения для получения новой специальности.',
+    'courses.c2.title': 'Эхокардиография',
+    'courses.c2.desc': 'Дистанционный курс по эхокардиографии: стандартные протоколы, измерения, дифференциальная диагностика, разбор клинических случаев.',
+    'courses.c3.title': 'Сосудистая УЗД',
+    'courses.c3.desc': 'Ультразвуковая ангиология: дуплексное сканирование артерий и вен, диагностика сосудистой патологии, оценка гемодинамики.',
+    'courses.c4.title': 'Акушерство и гинекология',
+    'courses.c4.desc': 'УЗИ в акушерстве и гинекологии: скрининги беременности, оценка плода, гинекологическая патология, диагностические алгоритмы.',
+    'courses.c5.title': 'Общая УЗД',
+    'courses.c5.desc': 'Абдоминальная диагностика: печень, желчевыводящая система, поджелудочная железа, селезёнка, почки, малый таз.',
+    'courses.c6.title': 'СКМ УЗД',
+    'courses.c6.desc': 'Скелетно-мышечный ультразвук: суставы, сухожилия, мышцы. Современные протоколы исследования опорно-двигательного аппарата.',
+    'courses.c7.title': 'Педиатрия',
+    'courses.c7.desc': 'Педиатрическая ультразвуковая диагностика: специфика обследования детей разного возраста, включая недоношенных новорождённых.',
+    'courses.c8.title': 'Эластография',
+    'courses.c8.desc': 'Современные методики ультразвуковой эластографии: оценка жёсткости тканей в гепатологии, эндокринологии, маммологии.',
+    'courses.corp.title': 'Корпоративное обучение под задачи клиники',
+    'courses.corp.text': 'Разработаем индивидуальную программу для команды вашего медицинского центра с выездом или онлайн.',
+    'courses.corp.cta': 'Обсудить программу',
+
+    'instructors.eyebrow': 'Команда',
+    'instructors.title': 'Преподаватели',
+    'instructors.lead': 'Действующие специалисты с многолетним клиническим опытом, авторы публикаций и научных исследований.',
+    'instructors.link': 'Подробнее',
+    'instructors.all': 'Все преподаватели на medtrain.asia',
+
+    'useful.eyebrow': 'Полезное',
+    'useful.title': 'Калькуляторы для практикующих врачей',
+    'useful.lead': 'Бесплатные инструменты для повседневной диагностики — расчёты по актуальным рекомендациям ASE, EACVI, ACR и педиатрическим референсным значениям.',
+    'useful.disclaimer': '⚠ Инструменты предназначены для квалифицированных специалистов и не заменяют клиническое суждение',
+    'useful.status.ready': 'Доступен',
+    'useful.status.dev': 'В разработке',
+    'useful.status.suggest': 'Предложите',
+    'useful.action.open': 'Открыть',
+    'useful.action.soon': 'Скоро',
+    'useful.action.suggest': 'Предложить идею',
+    'useful.c1.title': 'Педиатрический Z-score',
+    'useful.c1.desc': 'Эхокардиографический калькулятор Z-score для детей и недоношенных: автоопределение режима, Pettersen, Lopez, PHN, Koestenberger 2011 (TAPSE).',
+    'useful.c2.title': 'Эхокардиография взрослых',
+    'useful.c2.desc': 'LVM (Devereux), LVMI, RWT, индексация по BSA Du Bois, определение типа ремоделирования ЛЖ.',
+    'useful.c3.title': 'Сосудистые калькуляторы',
+    'useful.c3.desc': 'IMT, артериальная масса общей сонной артерии, сосудистый возраст и предикторы ремоделирования ЛЖ.',
+    'useful.c4.title': 'TI-RADS (ACR)',
+    'useful.c4.desc': 'Калькулятор стратификации риска узловых образований щитовидной железы по системе TI-RADS ACR.',
+    'useful.c5.title': 'BI-RADS',
+    'useful.c5.desc': 'Калькулятор стратификации образований молочной железы по системе BI-RADS с тактикой ведения.',
+    'useful.c6.title': 'Какой инструмент нужен вам?',
+    'useful.c6.desc': 'Напишите, какой расчёт встречается у вас в практике чаще всего — рассмотрим его для следующего релиза.',
+    'contacts.info.addr': 'Адрес',
+    'contacts.info.addr.val': 'г. Алматы, Алмалинский р-н,<br/>ул. Кабанбайбатыра, д. 252, н.п. 303',
+    'contacts.info.phones': 'Телефоны',
+    'contacts.info.country.kz': 'Казахстан',
+    'contacts.info.country.ge': 'Грузия',
+    'contacts.info.country.kg': 'Кыргызстан',
+    'contacts.info.email': 'Email',
+    'contacts.info.social': 'Мы в мессенджерах',
+
+    'footer.tagline': 'Учебный центр УЗИ-диагностики',
+    'footer.about': 'Профессиональное образование для врачей Казахстана и стран Центральной Азии. Часть международной группы Медтрейн.',
+    'footer.nav': 'Навигация',
+    'footer.legal': 'Реквизиты',
+    'footer.legal.text': 'ТОО «МЕДТРЕЙН»<br/>БИН: 220440047352<br/>050008, Казахстан,<br/>г. Алматы, Алмалинский р-н,<br/>ул. Кабанбай батыра, д. 252, н.п. 303<br/><br/>Email: <a href="mailto:uc@medtrain.kz">uc@medtrain.kz</a><br/>Директор: Благодир Б. В.',
+    'footer.copy': '© 2026 Медтрейн Азия. Все права защищены.',
+  },
+
+  kz: {
+    'brand.name': 'Медтрейн',
+    'brand.region': 'Азия',
+    'nav.about': 'Орталық туралы',
+    'nav.courses': 'Бағдарламалар',
+    'nav.instructors': 'Оқытушылар',
+    'nav.useful': 'Пайдалы',
+    'nav.contacts': 'Байланыс',
+    'hero.eyebrow': 'Қазақстандағы оқу орталығы · Медтрейн тобының бөлігі',
+    'hero.title.line1': 'Дәрігерлерді кәсіби оқыту',
+    'hero.title.line2': 'ультрадыбыстық диагностика',
+    'hero.title.line3': '',
+    'hero.subtitle': 'Бастапқы қайта даярлау, эхокардиография, ультрадыбыстық ангиология, жалпы ультрадыбыстық зерттеулер, педиатриялық ультрадыбыстық диагностика, бұлшықет-қаңқа ультрадыбысы — клиникалық тәжірибесі мол мамандардың және клиникалық зерттеулердің авторларының заманауи білім беру бағдарламалары.',
+    'hero.cta.primary': 'Бағдарламаны таңдау',
+    'hero.cta.secondary': 'Калькуляторларды ашу',
+    'hero.trust.1': 'Күндізгі',
+    'hero.trust.2': 'Қашықтан',
+    'hero.trust.3': 'Гибридті форматтар',
+    'hero.scroll': 'Айналдыру',
+
+    'stats.years': 'оқыту жылы',
+    'stats.specialists': 'білікті маман',
+
+    'about.eyebrow': 'Орталық туралы',
+    'about.title': 'Клиникалық тәжірибеге негізделген білім',
+    'about.lead': 'Медтрейн Азия — Қазақстан мен Орталық Азия дәрігерлеріне бағытталған Медтрейн оқу орталығының аймақтық бөлімшесі. Біз мамандарды ASE, EACVI, ESC халықаралық ұсыныстарына және жергілікті нормативтерге сәйкес дайындаймыз.',
+    'about.f1.title': 'Тәжірибеге бағытталған оқыту',
+    'about.f1.text': 'Нақты клиникалық жағдайларды талдау, сараптамалық деңгейдегі құрылғыларда hands-on, заманауи нормативтерді ескере отырып авторлық өлшеу әдістемелері.',
+    'about.f2.title': 'Тәжірибелі оқытушылар',
+    'about.f2.text': 'Қазіргі УЗД және эхокардиография дәрігерлері, ғылыми басылымдардың авторлары, клиникалық радиология сарапшылары.',
+    'about.f3.title': 'Заманауи форматтар',
+    'about.f3.text': 'Күндізгі курстар, edu.medtrain платформасындағы онлайн-бағдарламалар, нақты уақыттағы клиникалық жағдайларды талдау тұрақты вебинарлар мен тікелей эфирлер.',
+
+    'courses.eyebrow': 'Бағдарламалар',
+    'courses.title': 'Курстар мен білім беру бағдарламалары',
+    'courses.lead': 'Ультрадыбыстық диагностиканың сегіз бағыты — клиникалық тәжірибеңізге сәйкес келетінін таңдаңыз.',
+    'courses.status.ready': 'Қолжетімді',
+    'courses.status.dev': 'Әзірленуде',
+    'courses.action.go': 'Курсқа өту',
+    'courses.action.soon': 'Жақында',
+    'courses.c1.title': 'Бастапқы қайта даярлау',
+    'courses.c1.desc': 'Ультрадыбыстық диагностика бойынша бастапқы қайта даярлау бағдарламалары. Жаңа мамандық алу үшін толық оқу циклі.',
+    'courses.c2.title': 'Эхокардиография',
+    'courses.c2.desc': 'Эхокардиография бойынша қашықтан курс: стандартты хаттамалар, өлшеулер, дифференциалды диагностика, клиникалық жағдайларды талдау.',
+    'courses.c3.title': 'Тамыр УЗД',
+    'courses.c3.desc': 'Ультрадыбыстық ангиология: артерия мен веналардың дуплекстік сканерлеуі, тамыр патологиясын диагностикалау, гемодинамиканы бағалау.',
+    'courses.c4.title': 'Акушерлік және гинекология',
+    'courses.c4.desc': 'Акушерлік және гинекологиядағы УЗИ: жүктіліктің скринингтері, ұрықты бағалау, гинекологиялық патология, диагностикалық алгоритмдер.',
+    'courses.c5.title': 'Жалпы УЗД',
+    'courses.c5.desc': 'Абдоминалды диагностика: бауыр, өт жолдары, ұйқы безі, көкбауыр, бүйрек, кіші жамбас.',
+    'courses.c6.title': 'СҚК УЗД',
+    'courses.c6.desc': 'Бұлшықет-қаңқа ультрадыбысы: буындар, сіңірлер, бұлшықеттер. Тірек-қозғалыс аппаратын зерттеудің заманауи хаттамалары.',
+    'courses.c7.title': 'Педиатрия',
+    'courses.c7.desc': 'Педиатриялық ультрадыбыстық диагностика: әртүрлі жастағы балаларды, оның ішінде шала туылған нәрестелерді тексерудің ерекшеліктері.',
+    'courses.c8.title': 'Эластография',
+    'courses.c8.desc': 'Ультрадыбыстық эластографияның заманауи әдістемелері: гепатологияда, эндокринологияда, маммологияда тіндердің қаттылығын бағалау.',
+    'courses.corp.title': 'Клиника міндеттеріне арналған корпоративтік оқыту',
+    'courses.corp.text': 'Сіздің медициналық орталығыңыздың командасы үшін шығумен немесе онлайн жеке бағдарлама әзірлейміз.',
+    'courses.corp.cta': 'Бағдарламаны талқылау',
+
+    'instructors.eyebrow': 'Команда',
+    'instructors.title': 'Оқытушылар',
+    'instructors.lead': 'Көп жылдық клиникалық тәжірибесі бар қазіргі мамандар, басылымдар мен ғылыми зерттеулердің авторлары.',
+    'instructors.link': 'Толығырақ',
+    'instructors.all': 'medtrain.asia сайтындағы барлық оқытушылар',
+
+    'useful.eyebrow': 'Пайдалы',
+    'useful.title': 'Тәжірибелі дәрігерлерге арналған калькуляторлар',
+    'useful.lead': 'Күнделікті диагностикаға арналған тегін құралдар — ASE, EACVI, ACR ұсыныстары бойынша есептеулер.',
+    'useful.disclaimer': '⚠ Құралдар білікті мамандарға арналған және клиникалық пайымдауды алмастырмайды',
+    'useful.status.ready': 'Қолжетімді',
+    'useful.status.dev': 'Әзірленуде',
+    'useful.status.suggest': 'Ұсыныс',
+    'useful.action.open': 'Ашу',
+    'useful.action.soon': 'Жақында',
+    'useful.action.suggest': 'Идея ұсыну',
+    'useful.c1.title': 'Педиатриялық Z-score',
+    'useful.c1.desc': 'Балалар мен шала туылғандарға арналған эхокардиографиялық Z-score калькуляторы: режимді автоанықтау, Pettersen, Lopez, PHN, Koestenberger 2011 (TAPSE).',
+    'useful.c2.title': 'Ересектер эхокардиографиясы',
+    'useful.c2.desc': 'LVM (Devereux), LVMI, RWT, BSA Du Bois бойынша индексация, СҚ ремоделдеу түрін анықтау.',
+    'useful.c3.title': 'Тамыр калькуляторлары',
+    'useful.c3.desc': 'IMT, ортақ ұйқы артериясының артериялық массасы, тамыр жасы және СҚ ремоделдеу предикторлары.',
+    'useful.c4.title': 'TI-RADS (ACR)',
+    'useful.c4.desc': 'Қалқанша безіндегі түйінді түзілімдердің TI-RADS ACR жүйесі бойынша қауіп-қатерлерді стратификациялау калькуляторы.',
+    'useful.c5.title': 'BI-RADS',
+    'useful.c5.desc': 'Сүт безіндегі түзілімдерді BI-RADS жүйесі бойынша жүргізу тактикасымен стратификациялау калькуляторы.',
+    'useful.c6.title': 'Сізге қандай құрал қажет?',
+    'useful.c6.desc': 'Тәжірибеңізде жиі кездесетін есептеуді жазыңыз — оны келесі шығарылым үшін қарастырамыз.',
+    'contacts.info.addr': 'Мекенжай',
+    'contacts.info.addr.val': 'Алматы қ., Алмалы ауданы,<br/>Қабанбайбатыр көш., 252, н.п. 303',
+    'contacts.info.phones': 'Телефондар',
+    'contacts.info.country.kz': 'Қазақстан',
+    'contacts.info.country.ge': 'Грузия',
+    'contacts.info.country.kg': 'Қырғызстан',
+    'contacts.info.email': 'Email',
+    'contacts.info.social': 'Біз мессенджерлерде',
+
+    'footer.tagline': 'УЗД диагностикасының оқу орталығы',
+    'footer.about': 'Қазақстан мен Орталық Азия дәрігерлеріне арналған кәсіби білім беру. Халықаралық Медтрейн тобының бөлігі.',
+    'footer.nav': 'Навигация',
+    'footer.legal': 'Деректемелер',
+    'footer.legal.text': '«МЕДТРЕЙН» ЖШС<br/>БСН: 220440047352<br/>050008, Қазақстан,<br/>Алматы қ., Алмалы ауданы,<br/>Қабанбай батыр көш., 252, н.п. 303<br/><br/>Email: <a href="mailto:uc@medtrain.kz">uc@medtrain.kz</a><br/>Директор: Благодир Б. В.',
+    'footer.copy': '© 2026 Медтрейн Азия. Барлық құқықтар қорғалған.',
+  }
+};
+
+/* ---------- I18N ---------- */
+function applyLang(lang) {
+  document.documentElement.lang = lang === 'kz' ? 'kk' : 'ru';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = translations[lang]?.[key];
+    if (val !== undefined) el.innerHTML = val;
+  });
+  document.querySelectorAll('.lang-toggle button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  localStorage.setItem('mta-lang', lang);
+}
+
+document.querySelectorAll('.lang-toggle button').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+});
+applyLang(localStorage.getItem('mta-lang') || 'ru');
+
+/* ---------- HEADER SCROLL STATE ---------- */
+const header = document.getElementById('header');
+const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 24);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* ---------- MOBILE MENU ---------- */
+const menuBtn = document.getElementById('menuBtn');
+const mobileNav = document.getElementById('mobileNav');
+menuBtn.addEventListener('click', () => {
+  const open = mobileNav.classList.toggle('open');
+  menuBtn.classList.toggle('open', open);
+  document.body.classList.toggle('no-scroll', open);
+  menuBtn.setAttribute('aria-expanded', open);
+});
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  mobileNav.classList.remove('open');
+  menuBtn.classList.remove('open');
+  document.body.classList.remove('no-scroll');
+}));
+
+/* ---------- SCROLL REVEAL ---------- */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ---------- ANIMATED COUNTERS ---------- */
+const countObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseInt(el.dataset.count, 10);
+    const suffix = el.dataset.suffix || '';
+    const dur = 1800;
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = Math.round(target * eased);
+      el.textContent = val.toLocaleString('ru-RU') + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    countObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-value[data-count]').forEach(el => countObs.observe(el));
+
+/* ---------- HERO PARTICLES (canvas) ---------- */
+(function () {
+  const canvas = document.getElementById('hero-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [];
+  const N = window.matchMedia('(max-width: 768px)').matches ? 28 : 60;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) { canvas.style.display = 'none'; return; }
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    w = canvas.offsetWidth;
+    h = canvas.offsetHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function init() {
+    particles = Array.from({ length: N }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      r: Math.random() * 1.6 + 0.6
+    }));
+  }
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = '#5cc8db';
+      ctx.fill();
+    });
+    // connect close particles
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const a = particles[i], b = particles[j];
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 130) {
+          ctx.strokeStyle = `rgba(92, 200, 219, ${(1 - d / 130) * 0.18})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize', () => { resize(); init(); });
+  resize(); init(); tick();
+})();
+</script>
+
+</body>
+</html>
